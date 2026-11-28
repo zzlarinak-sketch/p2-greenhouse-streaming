@@ -3,7 +3,13 @@
 Зозуля Арина Кирилловна, БИВТ-24-АЭ-1.
 Вариант 2 - Streaming vs Batch.
 
-Полный отчет - [отчет.md](отчет.md). Схема - [architecture.png](architecture.png), исходник - [architecture.drawio](architecture.drawio).
+
+Полный отчет — [отчет.md](отчет.md). Исходник схемы — [architecture.drawio](architecture.drawio).
+
+## Архитектура проекта
+
+![Архитектура проекта](architecture.png)
+
 
 ## Итог
 
