@@ -4,7 +4,7 @@
 Вариант 2 - Streaming vs Batch.
 
 
-Полный отчет — [отчет.md](отчет.md). Исходник схемы — [architecture.drawio](architecture.drawio).
+Полный отчет: [отчет.md](отчет.md). Исходник схемы: [architecture.drawio](architecture.drawio).
 
 ## Архитектура моего проекта
 
@@ -54,7 +54,7 @@
 Нужен Docker и примерно 6 ГБ свободной памяти для контейнеров.
 
 ```bash
-cd p2-zozulya
+cd p2-greenhouse-streaming
 bash scripts/up.sh
 bash scripts/run_demo.sh
 bash scripts/verify.sh
