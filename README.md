@@ -64,8 +64,8 @@ bash scripts/verify.sh
 
 ## Что пошло не сразу
 
-- `kafka-python` 2.0.2 не завелась на Python 3.12. Заменил на `kafka-python-ng`.
-- Spark сначала подписался на топик до его создания и упал с `UnknownTopicOrPartitionException`. Добавил `kafka-init`, который создает топик до запуска Spark.
+- `kafka-python` 2.0.2 не завелась на Python 3.12. Заменила на `kafka-python-ng`.
+- Spark сначала подписался на топик до его создания и упал с `UnknownTopicOrPartitionException`. Добавила `kafka-init`, который создает топик до запуска Spark.
 
 ## Что где
 
@@ -79,4 +79,4 @@ bash scripts/verify.sh
 
 ## Ограничения
 
-Пример учебный и маленький. В production я бы добавил Schema Registry, мониторинг Kafka lag, dead-letter topic для невалидных событий и отдельный scheduler для batch-отчета.
+Пример учебный и маленький. В production я бы добавила Schema Registry, мониторинг Kafka lag, dead-letter topic для невалидных событий и отдельный scheduler для batch-отчета.
