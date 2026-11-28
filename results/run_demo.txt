@@ -1,0 +1,182 @@
+Жду создание таблиц Spark
+=== Первый запуск продюсера: 10 сообщений, 2 дубля ===
+ Container z-kafka Running 
+ Container z-kafka-init Starting 
+ Container z-kafka-init Started 
+ Container z-kafka-init Waiting 
+ Container z-kafka-init Exited 
+ Container p2-zozulya-producer-run-616f44994703 Creating 
+ Container p2-zozulya-producer-run-616f44994703 Created 
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+
+[notice] A new release of pip is available: 25.0.1 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+[producer] 1/10 GH-001 temperature 2026-11-27T22:55:24.408358+00:00
+[producer] 2/10 GH-002 temperature 2026-11-27T23:00:24.408358+00:00
+[producer] 3/10 GH-003 humidity 2026-11-27T23:02:24.408358+00:00
+[producer] 4/10 GH-004 temperature 2026-11-27T23:05:24.408358+00:00
+[producer] 5/10 GH-004 temperature 2026-11-27T23:05:24.408358+00:00
+[producer] 6/10 GH-005 humidity 2026-11-26T23:10:24.408358+00:00
+[producer] 7/10 GH-006 co2 2026-11-27T23:08:24.408358+00:00
+[producer] 8/10 GH-007 co2 2026-11-27T23:12:24.408358+00:00
+[producer] 9/10 GH-008 co2 2026-11-27T23:10:24.408358+00:00
+[producer] 10/10 GH-001 temperature 2026-11-27T22:55:24.408358+00:00
+[producer] отправлено 10 событий
+=== Первый batch-отчет ===
+Nov 27, 2026 11:20:45 PM org.jline.utils.Log logr
+WARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+CREATE SCHEMA
+DROP TABLE
+
+WARNING: ORDER BY in subquery may have no effect
+CREATE TABLE: 5 rows
+=== Перезапуск Spark по checkpoint ===
+ Container z-spark Restarting 
+ Container z-spark Started 
+=== Второй запуск тех же событий: Bronze растет, Silver нет ===
+ Container z-kafka Running 
+ Container z-kafka-init Starting 
+ Container z-kafka-init Started 
+ Container z-kafka-init Waiting 
+ Container z-kafka-init Exited 
+ Container p2-zozulya-producer-run-60dccea941e3 Creating 
+ Container p2-zozulya-producer-run-60dccea941e3 Created 
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+
+[notice] A new release of pip is available: 25.0.1 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+[producer] 1/10 GH-001 temperature 2026-11-27T22:56:39.649124+00:00
+[producer] 2/10 GH-002 temperature 2026-11-27T23:01:39.649124+00:00
+[producer] 3/10 GH-003 humidity 2026-11-27T23:03:39.649124+00:00
+[producer] 4/10 GH-004 temperature 2026-11-27T23:06:39.649124+00:00
+[producer] 5/10 GH-004 temperature 2026-11-27T23:06:39.649124+00:00
+[producer] 6/10 GH-005 humidity 2026-11-26T23:11:39.649124+00:00
+[producer] 7/10 GH-006 co2 2026-11-27T23:09:39.649124+00:00
+[producer] 8/10 GH-007 co2 2026-11-27T23:13:39.649124+00:00
+[producer] 9/10 GH-008 co2 2026-11-27T23:11:39.649124+00:00
+[producer] 10/10 GH-001 temperature 2026-11-27T22:56:39.649124+00:00
+[producer] отправлено 10 событий
+=== Повторный batch-отчет после повторной доставки ===
+Nov 27, 2026 11:21:59 PM org.jline.utils.Log logr
+WARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+CREATE SCHEMA
+DROP TABLE
+
+WARNING: ORDER BY in subquery may have no effect
+CREATE TABLE: 5 rows
+=== Docker ===
+NAME           IMAGE                               COMMAND                  SERVICE      CREATED         STATUS                        PORTS
+z-catalog-db   postgres:17-alpine                  "docker-entrypoint.s…"   catalog-db   2 minutes ago   Up 2 minutes (healthy)        5432/tcp
+z-kafka        apache/kafka:3.8.0                  "/__cacert_entrypoin…"   kafka        2 minutes ago   Up 2 minutes                  0.0.0.0:9192->9092/tcp, [::]:9192->9092/tcp
+z-lakekeeper   quay.io/lakekeeper/catalog:latest   "/home/nonroot/lakek…"   lakekeeper   2 minutes ago   Up About a minute             0.0.0.0:8282->8181/tcp, [::]:8282->8181/tcp
+z-minio        bitnamilegacy/minio:latest          "/opt/bitnami/script…"   minio        2 minutes ago   Up 2 minutes                  0.0.0.0:9100->9000/tcp, [::]:9100->9000/tcp, 0.0.0.0:9101->9001/tcp, [::]:9101->9001/tcp
+z-spark        apache/spark:3.5.3                  "/opt/entrypoint.sh …"   spark        2 minutes ago   Up About a minute             
+z-trino        trinodb/trino:476                   "/usr/lib/trino/bin/…"   trino        2 minutes ago   Up About a minute (healthy)   0.0.0.0:8180->8080/tcp, [::]:8180->8080/tcp
+=== Bronze: все доставленные события ===
+Nov 27, 2026 11:22:00 PM org.jline.utils.Log logr
+WARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+ event_id | device_id |   metric    | value |           event_time           | is_late | kafka_offset 
+----------+-----------+-------------+-------+--------------------------------+---------+--------------
+ GH-001   | gh-01     | temperature |  20.1 | 2026-11-27 22:55:24.408358 UTC | false   |            0 
+ GH-002   | gh-01     | temperature |  20.4 | 2026-11-27 23:00:24.408358 UTC | false   |            1 
+ GH-003   | gh-01     | humidity    |  61.0 | 2026-11-27 23:02:24.408358 UTC | false   |            2 
+ GH-004   | gh-02     | temperature |  19.8 | 2026-11-27 23:05:24.408358 UTC | false   |            3 
+ GH-004   | gh-02     | temperature |  19.8 | 2026-11-27 23:05:24.408358 UTC | false   |            4 
+ GH-005   | gh-02     | humidity    |  59.5 | 2026-11-26 23:10:24.408358 UTC | true    |            5 
+ GH-006   | gh-02     | co2         | 790.0 | 2026-11-27 23:08:24.408358 UTC | false   |            6 
+ GH-007   | gh-02     | co2         | 805.0 | 2026-11-27 23:12:24.408358 UTC | false   |            7 
+ GH-008   | gh-02     | co2         | 798.0 | 2026-11-27 23:10:24.408358 UTC | false   |            8 
+ GH-001   | gh-01     | temperature |  20.1 | 2026-11-27 22:55:24.408358 UTC | false   |            9 
+ GH-001   | gh-01     | temperature |  20.1 | 2026-11-27 22:56:39.649124 UTC | false   |           10 
+ GH-002   | gh-01     | temperature |  20.4 | 2026-11-27 23:01:39.649124 UTC | false   |           11 
+ GH-003   | gh-01     | humidity    |  61.0 | 2026-11-27 23:03:39.649124 UTC | false   |           12 
+ GH-004   | gh-02     | temperature |  19.8 | 2026-11-27 23:06:39.649124 UTC | false   |           13 
+ GH-004   | gh-02     | temperature |  19.8 | 2026-11-27 23:06:39.649124 UTC | false   |           14 
+ GH-005   | gh-02     | humidity    |  59.5 | 2026-11-26 23:11:39.649124 UTC | true    |           15 
+ GH-006   | gh-02     | co2         | 790.0 | 2026-11-27 23:09:39.649124 UTC | false   |           16 
+ GH-007   | gh-02     | co2         | 805.0 | 2026-11-27 23:13:39.649124 UTC | false   |           17 
+ GH-008   | gh-02     | co2         | 798.0 | 2026-11-27 23:11:39.649124 UTC | false   |           18 
+ GH-001   | gh-01     | temperature |  20.1 | 2026-11-27 22:56:39.649124 UTC | false   |           19 
+(20 rows)
+=== Bronze: повторные event_id ===
+Nov 27, 2026 11:22:01 PM org.jline.utils.Log logr
+WARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+ event_id | deliveries 
+----------+------------
+ GH-001   |          4 
+ GH-002   |          2 
+ GH-003   |          2 
+ GH-004   |          4 
+ GH-005   |          2 
+ GH-006   |          2 
+ GH-007   |          2 
+ GH-008   |          2 
+(8 rows)
+=== Silver: после дедупликации ===
+Nov 27, 2026 11:22:02 PM org.jline.utils.Log logr
+WARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+ event_id | device_id |   metric    | value |           event_time           | is_late 
+----------+-----------+-------------+-------+--------------------------------+---------
+ GH-005   | gh-02     | humidity    |  59.5 | 2026-11-26 23:10:24.408358 UTC | true    
+ GH-001   | gh-01     | temperature |  20.1 | 2026-11-27 22:55:24.408358 UTC | false   
+ GH-002   | gh-01     | temperature |  20.4 | 2026-11-27 23:00:24.408358 UTC | false   
+ GH-003   | gh-01     | humidity    |  61.0 | 2026-11-27 23:02:24.408358 UTC | false   
+ GH-004   | gh-02     | temperature |  19.8 | 2026-11-27 23:05:24.408358 UTC | false   
+ GH-006   | gh-02     | co2         | 790.0 | 2026-11-27 23:08:24.408358 UTC | false   
+ GH-008   | gh-02     | co2         | 798.0 | 2026-11-27 23:10:24.408358 UTC | false   
+ GH-007   | gh-02     | co2         | 805.0 | 2026-11-27 23:12:24.408358 UTC | false   
+(8 rows)
+=== Silver: дубли по event_id ===
+Nov 27, 2026 11:22:03 PM org.jline.utils.Log logr
+WARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+ event_id | rows_count 
+----------+------------
+(0 rows)
+=== Поздние события ===
+Nov 27, 2026 11:22:03 PM org.jline.utils.Log logr
+WARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+ event_id | device_id |  metric  |           event_time           |        processing_time         
+----------+-----------+----------+--------------------------------+--------------------------------
+ GH-005   | gh-02     | humidity | 2026-11-26 23:10:24.408358 UTC | 2026-11-27 23:20:30.431000 UTC 
+(1 row)
+=== Gold: живой мониторинг ===
+Nov 27, 2026 11:22:04 PM org.jline.utils.Log logr
+WARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+ device_id |   metric    | event_id | value |           event_time           | is_late 
+-----------+-------------+----------+-------+--------------------------------+---------
+ gh-01     | humidity    | GH-003   |  61.0 | 2026-11-27 23:03:39.649124 UTC | false   
+ gh-01     | temperature | GH-002   |  20.4 | 2026-11-27 23:01:39.649124 UTC | false   
+ gh-02     | co2         | GH-007   | 805.0 | 2026-11-27 23:13:39.649124 UTC | false   
+ gh-02     | humidity    | GH-005   |  59.5 | 2026-11-26 23:11:39.649124 UTC | true    
+ gh-02     | temperature | GH-004   |  19.8 | 2026-11-27 23:06:39.649124 UTC | false   
+(5 rows)
+=== Gold: точный суточный batch-отчет ===
+Nov 27, 2026 11:22:05 PM org.jline.utils.Log logr
+WARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+ event_date | device_id |   metric    | events_count | late_events | min_value | max_value | avg_value 
+------------+-----------+-------------+--------------+-------------+-----------+-----------+-----------
+ 2026-11-26 | gh-02     | humidity    |            1 |           1 |      59.5 |      59.5 |      59.5 
+ 2026-11-27 | gh-01     | humidity    |            1 |           0 |      61.0 |      61.0 |      61.0 
+ 2026-11-27 | gh-01     | temperature |            2 |           0 |      20.1 |      20.4 |     20.25 
+ 2026-11-27 | gh-02     | co2         |            3 |           0 |     790.0 |     805.0 |    797.67 
+ 2026-11-27 | gh-02     | temperature |            1 |           0 |      19.8 |      19.8 |      19.8 
+(5 rows)
+=== Quality gates ===
+Nov 27, 2026 11:22:06 PM org.jline.utils.Log logr
+WARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+ bad_silver_rows | bad_latest_rows 
+-----------------+-----------------
+               0 |               0 
+(1 row)
+=== Снапшоты Silver ===
+Nov 27, 2026 11:22:07 PM org.jline.utils.Log logr
+WARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+        committed_at         |     snapshot_id     | operation 
+-----------------------------+---------------------+-----------
+ 2026-11-27 23:20:29.184 UTC | 9168822981072068555 | append    
+ 2026-11-27 23:20:32.076 UTC | 5457112759562935972 | append    
+ 2026-11-27 23:20:37.022 UTC |  588795589504718639 | append    
+ 2026-11-27 23:21:44.763 UTC |  555437065121929574 | append    
+ 2026-11-27 23:21:47.206 UTC |  808142771221865403 | append    
+ 2026-11-27 23:21:51.304 UTC | 6745449524532050801 | append    
+(6 rows)

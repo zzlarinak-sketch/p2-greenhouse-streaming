@@ -1,0 +1,18 @@
+OK   Bronze: 20 доставок после двух запусков
+OK   Silver: 8 уникальных событий
+OK   Silver: нет дублей event_id
+OK   Bronze: GH-001 доставлен 4 раза
+OK   Bronze: GH-004 доставлен 4 раза
+OK   Позднее событие ровно одно
+OK   Позднее событие = GH-005
+OK   Monitoring: 5 пар device+metric
+OK   Monitoring CO2: победил GH-007, а не поздний по порядку GH-008
+OK   Batch: 5 строк отчета
+OK   Batch: co2 за текущий день = 3 события
+OK   Batch: температура gh-01 = 2 события
+OK   Batch: прошлый день = 1 позднее событие
+OK   Quality: нет пустых событий
+OK   Docker: 6 рабочих контейнеров
+OK   Spark после restart: поток запущен
+OK   Spark после restart: нет traceback
+ИТОГО: 17/17 OK

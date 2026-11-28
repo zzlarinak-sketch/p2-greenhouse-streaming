@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net">
+  <diagram name="Страница-1" id="T0aYz_XiBD2Ob61vEAfc">
+    <mxGraphModel dx="1634" dy="2313" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="UiTOoiUygjAcgaZeEx57-1" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=19;" value="&lt;div&gt;Практическая 2, вариант 2: поток датчиков без потерь и дублей (Kappa)&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="30" width="450" x="70" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="UiTOoiUygjAcgaZeEx57-5" edge="1" parent="1" source="UiTOoiUygjAcgaZeEx57-3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;fontSize=11;" target="UiTOoiUygjAcgaZeEx57-4" value="&lt;div&gt;измерения&lt;/div&gt;">
+          <mxGeometry relative="1" y="25" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="UiTOoiUygjAcgaZeEx57-3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=15;" value="&lt;div&gt;Датчики теплицы&lt;/div&gt;&lt;div&gt;temperature / humidity / co2&lt;/div&gt;&lt;div&gt;event_id + event_time&lt;/div&gt;" vertex="1">
+          <mxGeometry height="90" width="260" x="60" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="UiTOoiUygjAcgaZeEx57-7" edge="1" parent="1" source="UiTOoiUygjAcgaZeEx57-4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="UiTOoiUygjAcgaZeEx57-6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="UiTOoiUygjAcgaZeEx57-17" connectable="0" parent="UiTOoiUygjAcgaZeEx57-7" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="&lt;div&gt;JSON: event_id + event_time&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="0.2655" y="2" as="geometry">
+            <mxPoint x="-24" y="-23" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="UiTOoiUygjAcgaZeEx57-4" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=15;" value="&lt;div&gt;Python producer&lt;/div&gt;&lt;div&gt;JSON -&amp;gt; Kafka&lt;/div&gt;&lt;div&gt;дубли + late events&lt;/div&gt;" vertex="1">
+          <mxGeometry height="90" width="260" x="440" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="UiTOoiUygjAcgaZeEx57-9" edge="1" parent="1" source="UiTOoiUygjAcgaZeEx57-6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="UiTOoiUygjAcgaZeEx57-8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="UiTOoiUygjAcgaZeEx57-18" connectable="0" parent="UiTOoiUygjAcgaZeEx57-9" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="&lt;div&gt;поток, микробатч 5 c&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.0264" y="1" as="geometry">
+            <mxPoint x="2" y="-24" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="UiTOoiUygjAcgaZeEx57-6" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontSize=15;" value="&lt;div&gt;Kafka&lt;/div&gt;&lt;div&gt;iot.greenhouse&lt;/div&gt;&lt;div&gt;at-least-once&lt;/div&gt;" vertex="1">
+          <mxGeometry height="90" width="260" x="880" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="UiTOoiUygjAcgaZeEx57-24" edge="1" parent="1" source="UiTOoiUygjAcgaZeEx57-8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="UiTOoiUygjAcgaZeEx57-10">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1680" y="425" />
+              <mxPoint x="1680" y="585" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="UiTOoiUygjAcgaZeEx57-25" connectable="0" parent="UiTOoiUygjAcgaZeEx57-24" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="&lt;div&gt;append: все доставки&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="0.1622" y="-1" as="geometry">
+            <mxPoint x="-69" y="45" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="UiTOoiUygjAcgaZeEx57-26" edge="1" parent="1" source="UiTOoiUygjAcgaZeEx57-8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="UiTOoiUygjAcgaZeEx57-11">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="UiTOoiUygjAcgaZeEx57-27" connectable="0" parent="UiTOoiUygjAcgaZeEx57-26" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="&lt;div&gt;MERGE по event_id&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.1863" as="geometry">
+            <mxPoint x="100" y="-15" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="UiTOoiUygjAcgaZeEx57-28" edge="1" parent="1" source="UiTOoiUygjAcgaZeEx57-8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="UiTOoiUygjAcgaZeEx57-12">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1680" y="425" />
+              <mxPoint x="1680" y="245" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="UiTOoiUygjAcgaZeEx57-29" connectable="0" parent="UiTOoiUygjAcgaZeEx57-28" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="&lt;div&gt;stream: monitoring_latest&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="0.1096" as="geometry">
+            <mxPoint x="-70" y="-45" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="UiTOoiUygjAcgaZeEx57-8" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFE6CC;strokeColor=#D79B00;fontSize=15;" value="&lt;div&gt;Spark Structured Streaming&lt;/div&gt;&lt;div&gt;microbatch 5 c&lt;/div&gt;&lt;div&gt;dedup + is_late&lt;/div&gt;" vertex="1">
+          <mxGeometry height="90" width="260" x="1270" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="UiTOoiUygjAcgaZeEx57-36" edge="1" parent="1" source="UiTOoiUygjAcgaZeEx57-10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=1;exitY=0.75;exitDx=0;exitDy=0;" target="UiTOoiUygjAcgaZeEx57-15">
+          <mxGeometry relative="1" x="0.0669" as="geometry" />
+        </mxCell>
+        <mxCell id="UiTOoiUygjAcgaZeEx57-37" connectable="0" parent="UiTOoiUygjAcgaZeEx57-36" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="&lt;div&gt;Parquet&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.0071" y="2" as="geometry">
+            <mxPoint x="-43" y="80" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="UiTOoiUygjAcgaZeEx57-43" edge="1" parent="1" source="UiTOoiUygjAcgaZeEx57-10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;dashed=1;" target="UiTOoiUygjAcgaZeEx57-16">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="UiTOoiUygjAcgaZeEx57-44" connectable="0" parent="UiTOoiUygjAcgaZeEx57-43" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="&lt;div&gt;метаданные Iceberg&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.1931" as="geometry">
+            <mxPoint y="-15" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="UiTOoiUygjAcgaZeEx57-10" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;fontSize=15;" value="&lt;div&gt;Bronze / Iceberg&lt;/div&gt;&lt;div&gt;raw.sensor_events&lt;/div&gt;&lt;div&gt;все 20 доставок&lt;/div&gt;" vertex="1">
+          <mxGeometry height="90" width="260" x="1800" y="539" as="geometry" />
+        </mxCell>
+        <mxCell id="UiTOoiUygjAcgaZeEx57-30" edge="1" parent="1" source="UiTOoiUygjAcgaZeEx57-11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=1;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="UiTOoiUygjAcgaZeEx57-12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="UiTOoiUygjAcgaZeEx57-31" connectable="0" parent="UiTOoiUygjAcgaZeEx57-30" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="&lt;div&gt;batch SQL по event_time&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.0469" as="geometry">
+            <mxPoint x="70" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="UiTOoiUygjAcgaZeEx57-38" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="UiTOoiUygjAcgaZeEx57-15">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="2060" y="425" as="sourcePoint" />
+            <mxPoint x="2360" y="380" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="UiTOoiUygjAcgaZeEx57-40" connectable="0" parent="UiTOoiUygjAcgaZeEx57-38" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="Parquet" vertex="1">
+          <mxGeometry relative="1" x="0.3059" y="2" as="geometry">
+            <mxPoint x="-61" y="-13" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="UiTOoiUygjAcgaZeEx57-46" edge="1" parent="1" source="UiTOoiUygjAcgaZeEx57-11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.75;exitY=0;exitDx=0;exitDy=0;entryX=0.25;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;dashed=1;" target="UiTOoiUygjAcgaZeEx57-16">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="UiTOoiUygjAcgaZeEx57-47" connectable="0" parent="UiTOoiUygjAcgaZeEx57-46" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="&lt;div&gt;метаданные Iceberg&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="0.0032" y="-1" as="geometry">
+            <mxPoint y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="UiTOoiUygjAcgaZeEx57-11" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;fontSize=15;" value="&lt;div&gt;Silver / Iceberg&lt;/div&gt;&lt;div&gt;sensor_events&lt;/div&gt;&lt;div&gt;8 уникальных event_id&lt;/div&gt;" vertex="1">
+          <mxGeometry height="90" width="260" x="1800" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="UiTOoiUygjAcgaZeEx57-32" edge="1" parent="1" source="UiTOoiUygjAcgaZeEx57-12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=0;entryY=0.5;entryDx=0;entryDy=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;" target="UiTOoiUygjAcgaZeEx57-13">
+          <mxGeometry relative="1" x="-0.1497" as="geometry">
+            <mxPoint x="1910" y="150" as="sourcePoint" />
+            <mxPoint x="2500" y="50" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="UiTOoiUygjAcgaZeEx57-33" connectable="0" parent="UiTOoiUygjAcgaZeEx57-32" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="&lt;div&gt;SQL: отчет и мониторинг&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.072" y="-1" as="geometry">
+            <mxPoint x="96" y="-26" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="UiTOoiUygjAcgaZeEx57-39" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" target="UiTOoiUygjAcgaZeEx57-15">
+          <mxGeometry relative="1" x="0.2348" as="geometry">
+            <Array as="points">
+              <mxPoint x="2145" y="245" />
+              <mxPoint x="2145" y="425" />
+            </Array>
+            <mxPoint x="2065" y="245" as="sourcePoint" />
+            <mxPoint x="2235" y="425" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="UiTOoiUygjAcgaZeEx57-41" connectable="0" parent="UiTOoiUygjAcgaZeEx57-39" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="Parquet" vertex="1">
+          <mxGeometry relative="1" x="-0.4609" y="2" as="geometry">
+            <mxPoint x="-32" y="-28" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="UiTOoiUygjAcgaZeEx57-48" edge="1" parent="1" source="UiTOoiUygjAcgaZeEx57-12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.75;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;dashed=1;" target="UiTOoiUygjAcgaZeEx57-16">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="UiTOoiUygjAcgaZeEx57-49" connectable="0" parent="UiTOoiUygjAcgaZeEx57-48" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="&lt;div&gt;метаданные + snapshots&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.109" as="geometry">
+            <mxPoint x="-63" y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="UiTOoiUygjAcgaZeEx57-12" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;fontSize=15;" value="&lt;div&gt;Gold / Iceberg&lt;/div&gt;&lt;div&gt;daily_report (batch)&lt;/div&gt;&lt;div&gt;monitoring_latest (stream)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="90" width="260" x="1800" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="UiTOoiUygjAcgaZeEx57-34" edge="1" parent="1" source="UiTOoiUygjAcgaZeEx57-13" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="UiTOoiUygjAcgaZeEx57-14">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="2330" y="140" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="UiTOoiUygjAcgaZeEx57-35" connectable="0" parent="UiTOoiUygjAcgaZeEx57-34" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="&lt;div&gt;суточный отчет + live&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.0144" as="geometry">
+            <mxPoint x="70" y="-1" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="UiTOoiUygjAcgaZeEx57-13" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;fontSize=15;" value="&lt;div&gt;Trino SQL&lt;/div&gt;&lt;div&gt;batch-отчет + monitoring&lt;/div&gt;&lt;div&gt;quality gates&lt;/div&gt;" vertex="1">
+          <mxGeometry height="90" width="260" x="2720" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="UiTOoiUygjAcgaZeEx57-14" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;fontSize=15;" value="&lt;div&gt;Аналитики и дежурный&lt;/div&gt;&lt;div&gt;суточный отчет + мониторинг&lt;/div&gt;" vertex="1">
+          <mxGeometry height="90" width="260" x="2720" y="-120" as="geometry" />
+        </mxCell>
+        <mxCell id="UiTOoiUygjAcgaZeEx57-53" edge="1" parent="1" source="UiTOoiUygjAcgaZeEx57-15" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.75;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="UiTOoiUygjAcgaZeEx57-13">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="UiTOoiUygjAcgaZeEx57-54" connectable="0" parent="UiTOoiUygjAcgaZeEx57-53" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="&lt;div&gt;S3: чтение Parquet&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="0.2164" as="geometry">
+            <mxPoint x="-55" y="-25" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="UiTOoiUygjAcgaZeEx57-15" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;fontSize=15;" value="&lt;div&gt;MinIO (S3)&lt;/div&gt;&lt;div&gt;Parquet-файлы&lt;/div&gt;" vertex="1">
+          <mxGeometry height="90" width="260" x="2230" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="UiTOoiUygjAcgaZeEx57-50" edge="1" parent="1" source="UiTOoiUygjAcgaZeEx57-16" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.75;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;dashed=1;" target="UiTOoiUygjAcgaZeEx57-13">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="UiTOoiUygjAcgaZeEx57-51" connectable="0" parent="UiTOoiUygjAcgaZeEx57-50" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="&lt;div&gt;REST: схема и snapshots&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.0828" y="-2" as="geometry">
+            <mxPoint x="68" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="UiTOoiUygjAcgaZeEx57-16" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;fontSize=15;" value="&lt;div&gt;Lakekeeper&lt;/div&gt;&lt;div&gt;REST Catalog + snapshots&lt;/div&gt;" vertex="1">
+          <mxGeometry height="90" width="260" x="2655" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="UiTOoiUygjAcgaZeEx57-55" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=15;" value="&lt;div&gt;источник&lt;/div&gt;" vertex="1">
+          <mxGeometry height="50" width="140" x="70" y="670" as="geometry" />
+        </mxCell>
+        <mxCell id="UiTOoiUygjAcgaZeEx57-56" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontSize=15;" value="&lt;div&gt;транспорт&lt;/div&gt;" vertex="1">
+          <mxGeometry height="50" width="150" x="264" y="670" as="geometry" />
+        </mxCell>
+        <mxCell id="UiTOoiUygjAcgaZeEx57-57" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFE6CC;strokeColor=#D79B00;fontSize=15;" value="&lt;div&gt;обработка&lt;/div&gt;" vertex="1">
+          <mxGeometry height="50" width="160" x="480" y="670" as="geometry" />
+        </mxCell>
+        <mxCell id="UiTOoiUygjAcgaZeEx57-58" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D5E8D4;strokeColor=#82B366;fontSize=15;" value="&lt;div&gt;&lt;div&gt;данные и каталог&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="50" width="160" x="690" y="670" as="geometry" />
+        </mxCell>
+        <mxCell id="UiTOoiUygjAcgaZeEx57-59" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;fontSize=15;" value="&lt;div&gt;запросы и пользователи&lt;/div&gt;" vertex="1">
+          <mxGeometry height="50" width="160" x="920" y="670" as="geometry" />
+        </mxCell>
+        <mxCell id="UiTOoiUygjAcgaZeEx57-60" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=23;" value="&lt;div&gt;Легенда&lt;/div&gt;" vertex="1">
+          <mxGeometry height="40" width="150" x="70" y="600" as="geometry" />
+        </mxCell>
+        <mxCell id="UiTOoiUygjAcgaZeEx57-61" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=16;" value="&lt;div&gt;сплошная - данные; пунктир - метаданные&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="30" width="340" x="70" y="780" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

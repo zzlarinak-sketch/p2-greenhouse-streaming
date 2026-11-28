@@ -1,0 +1,63 @@
+ Network p2-zozulya_default Creating 
+ Volume p2-zozulya_z_minio Creating 
+ Volume p2-zozulya_z_catalog_pg Creating 
+ Volume p2-zozulya_z_catalog_pg Created 
+ Volume p2-zozulya_z_minio Created 
+ Network p2-zozulya_default Created 
+ Container z-catalog-db Creating 
+ Container z-minio Creating 
+ Container z-kafka Creating 
+ Container z-minio Created 
+ Container z-minio-init Creating 
+ Container z-kafka Created 
+ Container z-kafka-init Creating 
+ Container z-catalog-db Created 
+ Container z-lakekeeper-migrate Creating 
+ Container z-minio-init Created 
+ Container z-lakekeeper-migrate Created 
+ Container z-lakekeeper Creating 
+ Container z-kafka-init Created 
+ Container z-lakekeeper Created 
+ Container z-lakekeeper-init Creating 
+ Container z-lakekeeper-init Created 
+ Container z-trino Creating 
+ Container z-spark Creating 
+ Container z-spark Created 
+ Container z-trino Created 
+ Container z-kafka Starting 
+ Container z-catalog-db Starting 
+ Container z-minio Starting 
+ Container z-kafka Started 
+ Container z-kafka-init Starting 
+ Container z-catalog-db Started 
+ Container z-catalog-db Waiting 
+ Container z-minio Started 
+ Container z-minio-init Starting 
+ Container z-kafka-init Started 
+ Container z-kafka-init Waiting 
+ Container z-minio-init Started 
+ Container z-minio-init Waiting 
+ Container z-catalog-db Healthy 
+ Container z-lakekeeper-migrate Starting 
+ Container z-lakekeeper-migrate Started 
+ Container z-lakekeeper-migrate Waiting 
+ Container z-kafka-init Exited 
+ Container z-minio-init Exited 
+ Container z-lakekeeper-migrate Exited 
+ Container z-lakekeeper Starting 
+ Container z-lakekeeper Started 
+ Container z-lakekeeper-init Starting 
+ Container z-lakekeeper-init Started 
+ Container z-lakekeeper-init Waiting 
+ Container z-lakekeeper-init Exited 
+ Container z-trino Starting 
+ Container z-spark Starting 
+ Container z-trino Started 
+ Container z-spark Started 
+NAME           IMAGE                               COMMAND                  SERVICE      CREATED         STATUS                                     PORTS
+z-catalog-db   postgres:17-alpine                  "docker-entrypoint.s…"   catalog-db   6 seconds ago   Up 5 seconds (healthy)                     5432/tcp
+z-kafka        apache/kafka:3.8.0                  "/__cacert_entrypoin…"   kafka        6 seconds ago   Up 5 seconds                               0.0.0.0:9192->9092/tcp, [::]:9192->9092/tcp
+z-lakekeeper   quay.io/lakekeeper/catalog:latest   "/home/nonroot/lakek…"   lakekeeper   6 seconds ago   Up 1 second                                0.0.0.0:8282->8181/tcp, [::]:8282->8181/tcp
+z-minio        bitnamilegacy/minio:latest          "/opt/bitnami/script…"   minio        6 seconds ago   Up 5 seconds                               0.0.0.0:9100->9000/tcp, [::]:9100->9000/tcp, 0.0.0.0:9101->9001/tcp, [::]:9101->9001/tcp
+z-spark        apache/spark:3.5.3                  "/opt/entrypoint.sh …"   spark        6 seconds ago   Up Less than a second                      
+z-trino        trinodb/trino:476                   "/usr/lib/trino/bin/…"   trino        6 seconds ago   Up Less than a second (health: starting)   0.0.0.0:8180->8080/tcp, [::]:8180->8080/tcp

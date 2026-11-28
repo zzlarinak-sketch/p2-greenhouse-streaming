@@ -1,0 +1,162 @@
+name: p2-zozulya
+
+services:
+  minio:
+    image: bitnamilegacy/minio:latest
+    container_name: z-minio
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin
+    ports:
+      - "9100:9000"
+      - "9101:9001"
+    volumes:
+      - z_minio:/bitnami/minio/data
+
+  minio-init:
+    image: pgsty/mc:latest
+    container_name: z-minio-init
+    depends_on:
+      - minio
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - >
+        until mc alias set m http://minio:9000 minioadmin minioadmin; do sleep 3; done;
+        mc mb --ignore-existing m/iot
+
+  catalog-db:
+    image: postgres:17-alpine
+    container_name: z-catalog-db
+    environment:
+      POSTGRES_PASSWORD: postgres
+    volumes:
+      - z_catalog_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+  lakekeeper-migrate:
+    image: quay.io/lakekeeper/catalog:latest
+    container_name: z-lakekeeper-migrate
+    depends_on:
+      catalog-db:
+        condition: service_healthy
+    environment:
+      LAKEKEEPER__PG_ENCRYPTION_KEY: This-is-NOT-Secure!
+      LAKEKEEPER__PG_DATABASE_URL_READ: postgresql://postgres:postgres@catalog-db:5432/postgres
+      LAKEKEEPER__PG_DATABASE_URL_WRITE: postgresql://postgres:postgres@catalog-db:5432/postgres
+    command: ["migrate"]
+
+  lakekeeper:
+    image: quay.io/lakekeeper/catalog:latest
+    container_name: z-lakekeeper
+    depends_on:
+      lakekeeper-migrate:
+        condition: service_completed_successfully
+    environment:
+      LAKEKEEPER__PG_ENCRYPTION_KEY: This-is-NOT-Secure!
+      LAKEKEEPER__PG_DATABASE_URL_READ: postgresql://postgres:postgres@catalog-db:5432/postgres
+      LAKEKEEPER__PG_DATABASE_URL_WRITE: postgresql://postgres:postgres@catalog-db:5432/postgres
+    ports:
+      - "8282:8181"
+    command: ["serve"]
+
+  lakekeeper-init:
+    image: curlimages/curl:8.10.1
+    container_name: z-lakekeeper-init
+    depends_on:
+      lakekeeper:
+        condition: service_started
+      minio-init:
+        condition: service_completed_successfully
+    volumes:
+      - ./config/warehouse.json:/config/warehouse.json:ro
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - >
+        until curl -sf http://lakekeeper:8181/health >/dev/null; do sleep 3; done;
+        curl -sS -X POST http://lakekeeper:8181/management/v1/bootstrap
+        -H 'Content-Type: application/json'
+        -d '{"accept-terms-of-use":true}' || true;
+        curl -sS -X POST http://lakekeeper:8181/management/v1/warehouse
+        -H 'Content-Type: application/json'
+        --data-binary @/config/warehouse.json
+
+  trino:
+    image: trinodb/trino:476
+    container_name: z-trino
+    depends_on:
+      lakekeeper-init:
+        condition: service_completed_successfully
+    mem_limit: 1500m
+    ports:
+      - "8180:8080"
+    volumes:
+      - ./trino/iot.properties:/etc/trino/catalog/iot.properties:ro
+      - ./trino/jvm.config:/etc/trino/jvm.config:ro
+      - ./trino/config.properties:/etc/trino/config.properties:ro
+
+  kafka:
+    image: apache/kafka:3.8.0
+    container_name: z-kafka
+    ports:
+      - "9192:9092"
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@localhost:9093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+
+  kafka-init:
+    image: apache/kafka:3.8.0
+    container_name: z-kafka-init
+    depends_on:
+      kafka:
+        condition: service_started
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - >
+        until /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:9092 --list >/dev/null; do sleep 3; done;
+        /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:9092 --create --if-not-exists --topic iot.greenhouse --partitions 1 --replication-factor 1
+
+  producer:
+    image: python:3.12-slim
+    container_name: z-producer
+    profiles: ["demo"]
+    depends_on:
+      kafka-init:
+        condition: service_completed_successfully
+    volumes:
+      - ./producer/producer.py:/app/producer.py:ro
+    command: >
+      sh -c "pip install -q kafka-python-ng &&
+             python /app/producer.py --bootstrap kafka:9092 --topic iot.greenhouse"
+
+  spark:
+    image: apache/spark:3.5.3
+    container_name: z-spark
+    depends_on:
+      lakekeeper-init:
+        condition: service_completed_successfully
+      kafka-init:
+        condition: service_completed_successfully
+    mem_limit: 1700m
+    volumes:
+      - ./spark/conf:/opt/spark/conf:ro
+      - ./spark/jars:/opt/spark/extra-jars:ro
+      - ./spark/streaming.py:/opt/spark/streaming.py:ro
+      - ./spark/checkpoint:/opt/spark/checkpoint
+    command: ["/opt/spark/bin/spark-submit", "--driver-memory", "1200m", "/opt/spark/streaming.py"]
+
+volumes:
+  z_minio:
+  z_catalog_pg:
